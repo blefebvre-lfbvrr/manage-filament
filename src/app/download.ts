@@ -1,12 +1,10 @@
+import { platform } from '@/platform';
+
+/** Enregistre un fichier produit par l'application (téléchargement ou « Enregistrer sous »). */
 export function downloadBlob(blob: Blob, fileName: string) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = fileName;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  void platform()
+    .saveFile(blob, fileName)
+    .catch((e: unknown) => console.error('Enregistrement du fichier impossible', e));
 }
 
 export function downloadText(text: string, fileName: string, mime = 'text/plain;charset=utf-8') {

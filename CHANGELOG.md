@@ -4,6 +4,13 @@ Format inspiré de [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/), ver
 
 ## [Non publié]
 
+### Ajouté
+
+- Couche plateforme `src/platform/` (secrets, enregistrement de fichiers, notifications, stockage
+  persistant) : prépare le logiciel Windows sans changer la version web.
+- Build `--mode desktop` sans service worker et avec chemins relatifs.
+- La version web demande au navigateur de ne pas effacer ses données (stockage persistant).
+
 ## [1.0.1] — 2026-11-28 — Synchro Bambu vérifiée sur une vraie réponse
 
 ### Corrigé

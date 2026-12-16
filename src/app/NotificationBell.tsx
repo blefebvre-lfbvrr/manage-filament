@@ -3,6 +3,7 @@ import { useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/components/ui/cn';
+import { platform } from '@/platform';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -46,13 +47,7 @@ export function NotificationBell({ className }: { className?: string }) {
     const fresh = alerts.filter((a) => a.severity !== 'info' && !notifiedKeys.has(a.key));
     if (!fresh.length) return;
     sending.current = true;
-    for (const a of fresh.slice(0, 3)) {
-      try {
-        new Notification(`FilaTrack — ${a.title}`, { body: a.body, tag: a.key });
-      } catch {
-        /* navigateur sans notifications hors service worker (mobile) : ignoré */
-      }
-    }
+    for (const a of fresh.slice(0, 3)) platform().notify(`FilaTrack — ${a.title}`, a.body, a.key);
     void markAlertsNotified(fresh).finally(() => {
       sending.current = false;
     });
