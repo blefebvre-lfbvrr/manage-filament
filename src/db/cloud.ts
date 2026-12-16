@@ -24,11 +24,10 @@ import {
 import { sumMovements } from '@/lib/movements';
 import { TABLE_SCHEMAS } from '@/lib/backup';
 import { contactSchema, projectSchema } from '@/lib/schemas';
+import { platform } from '@/platform';
 import { getDb, type FilaTrackDB } from './db';
 import { autoValidateBambu, getSettings, importBambuTasks, saveSettings } from './repo';
 import { bambuPrintsFileSchema } from '@/lib/bambu/tasks';
-
-const TOKEN_KEY = 'filatrack:githubToken';
 
 /** Octets d'une pièce jointe : Blob (base), data URL (sauvegarde restaurée) ou octets bruts. */
 export async function attachmentBytes(data: unknown): Promise<Uint8Array | null> {
@@ -43,22 +42,16 @@ export async function attachmentBytes(data: unknown): Promise<Uint8Array | null>
   return null;
 }
 
-/** Le token GitHub est stocké uniquement dans ce navigateur (jamais dans la base ni les sauvegardes). */
+/**
+ * Le token GitHub est un secret de la plateforme (localStorage dans le navigateur, coffre
+ * Windows dans le logiciel) : jamais dans la base ni les sauvegardes.
+ */
 export function getGitHubToken(): string | null {
-  try {
-    return localStorage.getItem(TOKEN_KEY);
-  } catch {
-    return null;
-  }
+  return platform().getSecret('githubToken');
 }
 
-export function setGitHubToken(token: string | null) {
-  try {
-    if (token) localStorage.setItem(TOKEN_KEY, token.trim());
-    else localStorage.removeItem(TOKEN_KEY);
-  } catch {
-    /* stockage indisponible */
-  }
+export function setGitHubToken(token: string | null): Promise<void> {
+  return platform().setSecret('githubToken', token);
 }
 
 export async function cloudClient(

@@ -64,7 +64,7 @@ export function CloudSettings() {
           onSubmit={async (e) => {
             e.preventDefault();
             if (!token.trim()) return;
-            setGitHubToken(token);
+            await setGitHubToken(token);
             setToken('');
             setHasToken(true);
             setBusy(true);
@@ -105,10 +105,10 @@ export function CloudSettings() {
           {hasToken && (
             <Button
               variant="outline"
-              onClick={() => {
-                setGitHubToken(null);
+              onClick={async () => {
+                await setGitHubToken(null);
                 setHasToken(false);
-                toast.success('Token supprimé de ce navigateur.');
+                toast.success('Token supprimé de cet appareil.');
               }}
             >
               Oublier le token
